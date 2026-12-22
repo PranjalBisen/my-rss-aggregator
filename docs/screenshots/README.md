@@ -35,3 +35,13 @@ POST `/v1/feed_follows` (201) and GET `/v1/feed_follows` (200):
 `feed_follows` table in pgAdmin:
 
 ![pgAdmin feed_follows table](./03-feed-follows/pgadmin-feed-follows-table.jpg)
+
+## Scraper & Posts
+
+Background scraper logs and `GET /v1/posts`:
+
+![Scraper logs and posts API](./04-posts/scraper-and-posts-api.jpg)
+
+`posts` table in pgAdmin (24 scraped posts from Golang Weekly and HN Golang):
+
+![pgAdmin posts table](./04-posts/pgadmin-posts-table.jpg)
