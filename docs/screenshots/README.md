@@ -25,3 +25,13 @@ POST `/v1/feeds` (201), GET `/v1/feeds` (200), and duplicate URL (409):
 `feeds` table in pgAdmin:
 
 ![pgAdmin feeds table](./02-feeds/pgadmin-feeds-table.jpg)
+
+## Feed Follows
+
+POST `/v1/feed_follows` (201) and GET `/v1/feed_follows` (200):
+
+![Feed follows API test](./03-feed-follows/feed-follows-post-get.jpg)
+
+`feed_follows` table in pgAdmin:
+
+![pgAdmin feed_follows table](./03-feed-follows/pgadmin-feed-follows-table.jpg)
