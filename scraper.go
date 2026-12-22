@@ -92,6 +92,8 @@ func parsePubDate(raw string) (time.Time, error) {
 	layouts := []string{
 		time.RFC1123Z,
 		time.RFC1123,
+		"Mon, 2 Jan 2006 15:04:05 -0700",
+		"Mon, 2 Jan 2006 15:04:05 MST",
 		time.RFC822Z,
 		time.RFC822,
 		time.RFC3339,
