@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 
 	"github.com/PranjalBisen/my-rss-aggregator/internal/database"
 	"github.com/go-chi/chi"
@@ -44,6 +45,8 @@ func main() {
 		DB: database.New(conn),
 	}
 
+	go startScraping(apiConfig.DB, 10, time.Minute)
+
 	fmt.Println("Server running on port:", port)
 
 	router := chi.NewRouter()
@@ -68,6 +71,7 @@ func main() {
 	v1Router.Post("/feed_follows", apiConfig.middlewareAuth(apiConfig.handlerCreateFeedFollow))
 	v1Router.Get("/feed_follows", apiConfig.middlewareAuth(apiConfig.handlerGetFeedFollows))
 	v1Router.Delete("/feed_follows/{feedFollowID}", apiConfig.middlewareAuth(apiConfig.handlerDeleteFeedFollow))
+	v1Router.Get("/posts", apiConfig.middlewareAuth(apiConfig.handlerGetPostsForUser))
 	router.Mount("/v1", v1Router)
 
 	server := &http.Server{
