@@ -12,7 +12,7 @@ import (
 
 type authedHandler func(http.ResponseWriter, *http.Request, database.User)
 
-func (apiCfg *apiConfig) middlewareAuth(handler authedHandler) http.HandlerFunc {
+func (apiConfig *apiConfig) middlewareAuth(handler authedHandler) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		apiKey, err := auth.GetAPIKey(r.Header)
 		if err != nil {
@@ -20,7 +20,7 @@ func (apiCfg *apiConfig) middlewareAuth(handler authedHandler) http.HandlerFunc 
 			return
 		}
 
-		user, err := apiCfg.DB.GetUserByAPIKey(r.Context(), apiKey)
+		user, err := apiConfig.DB.GetUserByAPIKey(r.Context(), apiKey)
 		if err != nil {
 			if errors.Is(err, sql.ErrNoRows) {
 				respondWithError(w, http.StatusUnauthorized, "Invalid API key")
