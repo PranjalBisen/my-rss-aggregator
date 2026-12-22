@@ -1,14 +1,21 @@
 package main
 
 import (
+	"database/sql"
 	"fmt"
 	"log"
 	"net/http"
 	"os"
 
+	"github.com/PranjalBisen/my-rss-aggregator/internal/database"
 	"github.com/go-chi/chi"
 	"github.com/go-chi/cors"
+	_ "github.com/lib/pq"
 )
+
+type apiConfig struct {
+	DB *database.Queries
+}
 
 func main() {
 	fmt.Println("Hello, World!")
@@ -17,6 +24,27 @@ func main() {
 	if port == "" {
 		log.Fatal("PORT environment variable not set")
 	}
+
+	dbURL := os.Getenv("DB_URL")
+	if dbURL == "" {
+		log.Fatal("DB_URL environment variable not set")
+	}
+
+	conn, err := sql.Open("postgres", dbURL)
+	if err != nil {
+		log.Fatal("Cannot connect to database:", err)
+	}
+	defer conn.Close()
+
+	if err := conn.Ping(); err != nil {
+		log.Fatal("Database ping failed:", err)
+	}
+
+	apiCfg := apiConfig{
+		DB: database.New(conn),
+	}
+	_ = apiCfg
+
 	fmt.Println("Server running on port:", port)
 
 	router := chi.NewRouter()
@@ -42,9 +70,8 @@ func main() {
 	}
 
 	log.Println("Starting server on port", port)
-	err := server.ListenAndServe()
+	err = server.ListenAndServe()
 	if err != nil {
 		log.Fatal(err)
 	}
-
 }
