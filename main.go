@@ -43,7 +43,6 @@ func main() {
 	apiCfg := apiConfig{
 		DB: database.New(conn),
 	}
-	_ = apiCfg
 
 	fmt.Println("Server running on port:", port)
 
@@ -55,13 +54,14 @@ func main() {
 		AllowedHeaders:   []string{"Accept", "Authorization", "Content-Type", "X-CSRF-Token"},
 		ExposedHeaders:   []string{"Link"},
 		AllowCredentials: false,
-		MaxAge:           300, 
+		MaxAge:           300,
 	})
 	router.Use(cors.Handler)
 
 	v1Router := chi.NewRouter()
 	v1Router.Get("/healthz", handleReadiness)
 	v1Router.Get("/error", handleErr)
+	v1Router.Post("/users", apiCfg.handlerCreateUser)
 	router.Mount("/v1", v1Router)
 
 	server := &http.Server{
