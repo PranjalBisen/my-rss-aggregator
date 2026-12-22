@@ -15,3 +15,13 @@ POST `/v1/users`, GET `/v1/users` without key (401), and GET `/v1/users` with ke
 `users` table in pgAdmin showing generated `api_key` values:
 
 ![pgAdmin users table](./01-users-auth/pgadmin-users-table.jpg)
+
+## Feeds
+
+POST `/v1/feeds` (201), GET `/v1/feeds` (200), and duplicate URL (409):
+
+![Feeds API test](./02-feeds/feeds-post-get-409.jpg)
+
+`feeds` table in pgAdmin:
+
+![pgAdmin feeds table](./02-feeds/pgadmin-feeds-table.jpg)
