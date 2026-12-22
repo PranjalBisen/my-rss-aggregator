@@ -1,5 +1,11 @@
 # Screenshots
 
+## Setup
+
+Registering the Docker Postgres server in pgAdmin:
+
+![pgAdmin register server](./00-setup/pgadmin-register-server.jpg)
+
 ## Users & API Key Auth
 
 POST `/v1/users`, GET `/v1/users` without key (401), and GET `/v1/users` with key (200):
