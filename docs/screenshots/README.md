@@ -1,15 +1,11 @@
-# Verification Screenshots
+# Screenshots
 
-Organized by milestone so screenshots stay easy to browse and keep the repo root clean.
+## Users & API Key Auth
 
-## Naming Convention
-- Folder: `<number>-<feature>/` (matches build order)
-- File: `<short-kebab-description>.png` (or `.jpg`)
-- Commit type: `docs: add <feature> verification screenshot`
+POST `/v1/users`, GET `/v1/users` without key (401), and GET `/v1/users` with key (200):
 
-> **Tip:** Local dev screenshots are fine to commit here—just never commit screenshots containing **production** API keys, passwords, or `.env` files.
+![Users API test](./01-users-auth/users-post-get-auth.jpg)
 
-## Index
+`users` table in pgAdmin showing generated `api_key` values:
 
-### 01 — Users & API Key Auth
-- [POST /v1/users (201), unauthenticated GET /v1/users (401), authenticated GET /v1/users (200)](./01-users-auth/users-post-get-auth.jpg)
+![pgAdmin users table](./01-users-auth/pgadmin-users-table.jpg)
